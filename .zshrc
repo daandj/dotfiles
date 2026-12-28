@@ -1,5 +1,5 @@
 # Path to your oh-my-zsh installation.
-export ZSH=/Users/daandejong/.oh-my-zsh
+export ZSH="${ZSH:-$HOME/.oh-my-zsh}"
 
 # Path to gcc-cross-compiler:
 export PATH="$HOME/opt/cross/bin:$PATH"
@@ -7,7 +7,7 @@ export PATH="$HOME/opt/hosted/bin:$PATH"
 
 source ~/.shell_prompt.sh # custom promptline prompt
 
-DEFAULT_USER="daandejong"
+DEFAULT_USER="${DEFAULT_USER:-${USER:-$USERNAME}}"
 setopt RM_STAR_WAIT
 setopt CORRECT
 export TERM="xterm-256color"
@@ -18,7 +18,9 @@ export USE_EDITOR=$EDITOR
 export VISUAL=$EDITOR
 
 # set up aliases.
-source ~/.oh-my-zsh/lib/alias.zsh
+if [[ -r "$ZSH/lib/alias.zsh" ]]; then
+  source "$ZSH/lib/alias.zsh"
+fi
 
 # set up bochs emulator
 export PATH="$PATH:$HOME/opt/bochs/bin"
@@ -66,11 +68,12 @@ ENABLE_CORRECTION="true"
 
 # User configuration
 
-export PATH="$PATH:/path/to/your/python2.7/bin:/Users/Daan/.rvm/gems/ruby-2.2.1/bin:/Users/Daan/.rvm/gems/ruby-2.2.1@global/bin:/Users/Daan/.rvm/rubies/ruby-2.2.1/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Users/Daan/.rvm/bin"
+export PATH="$PATH:$HOME/.rvm/gems/ruby-2.2.1/bin:$HOME/.rvm/gems/ruby-2.2.1@global/bin"
+export PATH="$PATH:$HOME/.rvm/rubies/ruby-2.2.1/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 export PATH="$PATH:$HOME/.rvm/bin" # Add RVM to PATH for scripting
 export MANPATH="/usr/local/man:$MANPATH"
 
-source $ZSH/oh-my-zsh.sh
+source "$ZSH/oh-my-zsh.sh"
 
 # You may need to manually set your language environment
 export LANG=en_US.UTF-8
@@ -93,5 +96,3 @@ export LC_ALL=en_US.UTF-8
 # plugins, and themes. Aliases can be placed here, though oh-my-zsh
 # users are encouraged to define aliases within the ZSH_CUSTOM folder.
 # For a full list of active aliases, run `alias`.
-
-export PATH="$PATH:$HOME/.rvm/bin" # Add RVM to PATH for scripting
